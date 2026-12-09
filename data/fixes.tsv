@@ -1,0 +1,433 @@
+# id<TAB>field<TAB>value — fields: e (English gloss), w (lemma), a (article), t (POS), p (plural), g (grammar note), x0 (first example "German|English").
+# Empty value deletes the field. Later lines win. Applied by tools/apply_gloss_fixes.py (idempotent).
+h1783508615354	w	gut
+h1783508615354	a	
+h1783508615354	t	adj
+h1783508615354	e	good; well
+h1783508614506	e	through; by
+h1783508613784	e	out of; from; made of
+h1783508617241	e	around; at (time)
+h1783508617503	e	further; on (go on)
+h1783508615265	e	same; equal; right away
+h1783508613620	e	work; job
+h1783508617401	e	in front of; before; ago
+h1783508614630	e	simple; easy; simply
+h1783508616962	e	oneself (reflexive: himself, herself, themselves)
+h1783508616002	x0	Das Leben in Deutschland ist teuer.|Life in Germany is expensive.
+m355	x0	Das sagt man nicht. Das ist unhöflich.|One doesn't say that. It's rude.
+h1783508616296	e	morning (morgen = tomorrow)
+h1783508616296	x0	Am Morgen trinke ich immer einen Kaffee.|In the morning I always drink a coffee.
+h1783508615874	x0	Wie hoch sind die Kosten für den Kurs?|How much does the course cost?
+h1783508621388	e	to manage, to get done; to create
+h1783508617078	e	place, spot; job, position
+h1783508613625	e	to work
+h1783508614131	e	picture; image
+h1783508613924	e	train; railway
+h1783508616881	e	black (schwarz auf weiß = in black and white)
+h1783508613674	e	arm
+h1783508613674	x0	Mein Arm tut weh.|My arm hurts.
+h1783508620569	e	remedy, medicine; means
+h1783508617421	e	to introduce oneself; (sich etw. vorstellen) to imagine
+h1783508616602	e	doctor's practice, surgery; practice
+h1783508614838	e	colour; paint
+h1783508615524	e	to fetch, to pick up
+h1783508613972	e	bar (pub); cf. bar zahlen = to pay in cash
+h1783508613972	x0	Nach der Arbeit gehen wir noch in eine Bar.|After work we're going to a bar.
+h1783508617157	e	appointment; date (fixed time)
+h1783508613581	e	advertisement; notice; report (to police); display
+h1783508614255	e	sheet (form); arc; bow
+h1783508616123	e	lorry, truck (HGV)
+h1783508615255	e	glass
+h1783508615364	e	good value, inexpensive; favourable
+h1783508613887	e	motorway, highway
+h1783508618106	e	phone call
+h1783508614331	e	café, coffee shop
+h1783508618085	e	arrival
+h1783508613797	e	excursion, day trip
+h1783508615164	e	luggage
+h1783508617930	e	departure
+h1783508616199	e	rent
+h1783508617405	e	(late) morning, before noon
+h1783508613872	e	to take off (clothes); to move out
+h1783508616801	e	counter (ticket/service desk); switch
+h1783508614431	e	disco
+h1783508614279	e	postage stamp
+h1783508617389	e	forty
+h1783508614072	e	to visit, to tour (a sight)
+h1783508617409	e	first name, given name
+h1783508622066	x0	Unsere Vermieterin ist schon sehr alt.|Our landlady is already very old.
+h1783508616234	x0	Kommst du mit ins Kino?|Are you coming along to the cinema?
+h1783508623349	e	form of address, salutation
+h1783508615269	e	track, platform (number)
+h1783508617576	e	goodbye (on the phone)
+h1783508621972	x0	Mein Bruder arbeitet in einem großen Unternehmen.|My brother works for a large company.
+h1783508617966	e	idea, notion (keine Ahnung = no idea)
+h1783508621348	e	peace, quiet; rest, calm
+h1783508619274	e	dish; court (of law)
+h1783508621853	e	totally, completely; total
+h1783508620071	e	funny; strange, odd
+h1783508618953	e	only (not until); first
+h1783508621784	e	to share; to divide
+h1783508620146	e	free (of charge)
+h1783508636005	x0	Der Deutsche neben mir spricht sehr schnell.|The German next to me speaks very fast.
+L193	e	affected; dismayed, upset
+h1783508621380	e	sour; (coll.) annoyed, cross
+h1783508618671	e	thick; fat
+h1783508621751	e	board (black/white); bar (of chocolate)
+h1783508621359	e	puzzle, riddle; mystery
+h1783508620012	e	to work out (coll.: das klappt = that works); to fold
+h1783508620258	e	to give notice, to quit (a job); to cancel (a contract)
+h1783508620202	e	crime novel / crime film
+h1783508619412	e	heating; radiator
+h1783508621986	e	to examine (medically); to investigate
+h1783508630108	e	banknote; certificate; appearance; light
+h1783508620195	e	crossroads, junction
+h1783508619024	e	holidays (school/university)
+h1783508619368	e	neck; throat
+L761	e	first floor (UK) / second floor (US)
+h1783508621822	e	tip, hint
+h1783508621611	e	boot
+h1783508618516	e	to fry; to roast
+h1783508621848	e	gateau, layer cake
+h1783508621287	x0	Meine Tante arbeitet nicht mehr. Sie ist Rentnerin.|My aunt doesn't work any more. She's a pensioner.
+lg034	x0	Mein Nachbar ist Franzose.|My neighbour is French.
+h1783508620462	e	medicine, medication
+h1783508622808	e	to be annoyed, to get angry
+h1783508620384	e	voicemail, mailbox
+h1783508630437	e	but (rather) – after a negative
+h1783508624880	e	just (now); simply; flat, even
+h1783508624549	e	with it; so that; thereby
+h1783508624534	e	against it; on the other hand
+h1783508631897	e	to leave; (sich verlassen auf) to rely on
+h1783508631897	x0	Er verlässt um 7 Uhr das Haus.|He leaves the house at 7 o'clock.
+h1783508632396	e	advertising; advertisement
+h1783508623247	e	office (authority); post, position
+h1783508636155	x0	Du bist sehr nett.|You are very kind.
+h1783508627351	e	each; ever; (je nach) depending on
+h1783508624542	e	there (to that place)
+h1783508625289	x0	Das Getränk enthält viel Zucker.|The drink contains a lot of sugar.
+h1783508639947	e	mum, mummy
+h1783508625549	x0	Im Urlaub haben wir viel erlebt.|We experienced a lot on holiday.
+h1783508632396	e	advertising; advertisement
+h1783508625524	e	explanation; declaration, statement
+h1783508632765	e	cooperation, collaboration
+h1783508632503	e	science
+h1783508627278	e	institute
+h1783508630441	e	worry, concern; care
+h1783508625107	e	furnishings; facility, institution
+h1783508627019	w	der Hinweis
+h1783508627019	e	hint, clue; note
+h1783508631204	w	der/die Tote
+h1783508631204	e	dead person, the deceased
+h1783508630242	x0	Nach seiner Frage herrschte langes Schweigen.|After his question there was a long silence.
+h1783508623134	e	to pay attention (to); to respect
+h1783508623395	e	lawyer, attorney
+h1783508628716	e	effort, trouble
+h1783508624755	e	director; head teacher
+h1783508632968	e	surprise
+h1783508631524	e	conversation; entertainment
+h1783508624324	e	embassy; message
+h1783508631404	x0	Sie kann gut mit Kindern umgehen.|She is good with children.
+h1783508631404	e	to deal with, to handle; (umgehen, insep.) to circumvent
+h1783508623411	e	to report (to the police); to display
+h1783508637720	e	managing director, manager
+h1783508628239	x0	Um Mitternacht war der Brand endgültig gelöscht.|By midnight the fire was finally put out.
+h1783508627087	e	hat
+h1783508624441	e	castle
+h1783508623031	e	farewell, parting
+h1783508630985	e	talent
+h1783508629082	e	opera
+h1783508628280	e	lack, shortage; defect
+h1783508626934	e	hero
+h1783508622957	e	Abitur (German school-leaving exam, university entrance)
+h1783508625141	e	to adjust, to set; to hire; (sich ~ auf) to adapt to
+h1783508625333	e	determined, resolute
+h1783508625333	x0	Sie ist fest entschlossen, Medizin zu studieren.|She is determined to study medicine.
+h1783508631301	w	der Tropfen
+h1783508631301	e	drop
+h1783508631301	x0	Ein Tropfen Wasser fällt vom Dach.|A drop of water falls from the roof.
+h1783508625615	e	adult, grown-up
+h1783508625615	x0	Ihre Kinder sind schon erwachsen.|Her children are already grown up.
+h1783508627863	w	der/die Kranke
+h1783508627863	e	sick person, patient
+h1783508630322	w	die Senioren
+h1783508630322	e	senior citizens
+h1783508630902	e	disturbance, disruption; fault
+h1783508628268	e	painter
+h1783508629575	e	cyclist
+h1783508624036	e	confirmation
+h1783508630533	e	toy
+h1783508623335	e	instructions, guide
+h1783508628000	e	notice (of termination), dismissal
+h1783508632381	e	further training, continuing education
+h1783508640073	x0	Die Katze fängt eine Maus.|The cat catches a mouse.
+h1783508631301	a	der
+h1783508623377	x0	Die Firma stellt zwei neue Pflegekräfte an.|The company is hiring two new nurses.
+h1783508628553	x0	Mit dem Auto bin ich mobiler.|With the car I am more mobile.
+h1783508638480	x0	Den Berg hinauf geht es immer langsamer als hinunter.|Going up the mountain is always slower than going down.
+h1783508629990	e	consideration, regard
+h1783508624997	e	burglary, break-in
+h1783508623435	e	architect
+h1783508630586	e	point of view, standpoint
+h1783508628074	e	CV, résumé
+L643	e	peel, skin (of fruit); bowl
+h1783508624901	e	corner (southern German / Austrian)
+h1783508624901	x0	Das Café ist gleich ums Eck.|The café is just around the corner.
+h1783508623871	x0	Der Verkäufer gab mir einen Beleg für den Kauf.|The sales assistant gave me a receipt for the purchase.
+L255	e	lung
+h1783508622914	e	waste, rubbish, garbage
+h1783508630171	e	schnitzel, a breaded and fried cutlet (veal or pork)
+h1783508627950	e	plastic, synthetic material
+h1783508629452	e	cheers! (toast)
+h1783508643556	e	to reduce, to lower
+L1171	e	suspect (person)
+h1783508632568	x0	Zahlreiche Gäste nahmen an der Veranstaltung teil.|Numerous guests attended the event.
+h1783508629331	x0	Ihre Fantasie half ihr, die Geschichte lebendig zu gestalten.|Her imagination helped her bring the story to life.
+h1783508629208	e	flat-rate, lump-sum; across-the-board
+h1783508628981	e	emergency call
+h1783508628467	e	butcher
+h1783508629757	e	presentation, (academic) report
+h1783508626081	e	further training, professional development
+h1783508626251	e	inn, guesthouse (with restaurant)
+h1783508629881	e	reportage, in-depth news report
+h1783508627566	e	candle
+h1783508631274	e	stairwell
+h1783508625545	e	(common) cold
+L557	e	die (pl. dice)
+h1783508632762	x0	Ich habe für Samstag zugesagt.|I've accepted (the invitation) for Saturday.
+h1783508628055	w	das Laster
+h1783508628055	a	das
+h1783508628055	e	vice, bad habit (der Laster = lorry)
+h1783508628385	e	for all I care; because of me
+h1783508629319	e	(male) nurse, carer
+h1783508625901	e	carnival (southern Germany / Austria; Rhineland: Karneval)
+h1783508625901	x0	Der Fasching in München ist sehr bunt.|Carnival in Munich is very colourful.
+h1783508628490	x0	Das milde Klima ist gut für die Pflanzen.|The mild climate is good for the plants.
+h1783508632998	x0	Die Überweisung meines Gehalts ist heute eingetroffen.|The transfer of my salary arrived today.
+h1783508623642	e	to exhibit, to display; to issue (a document, cheque)
+h1783508632713	e	to close, to shut; to happen; to walk towards
+h1783508628941	e	emergency department, A&E
+h1783508624624	e	dessert
+h1783508630641	e	(electrical) socket, outlet
+h1783508623431	e	workplace, job
+h1783508628320	e	school-leaving exam in Austria/Switzerland (= Abitur)
+L660	e	(bell) pepper; paprika
+L1072	e	crude oil, petroleum
+h1783508627172	e	snack; snack bar
+L55	x0	Ich brauche einen neuen Slip.|I need new briefs.
+h1783508630411	x0	Beim Waschen habe ich eine Socke verloren.|I lost a sock in the wash.
+h1783508626303	e	pastries, baked goods
+h1783508627795	e	consulate
+h1783508625970	e	lighter
+h1783508625026	e	idea, sudden inspiration
+h1783508623594	e	temporary help, temp
+h1783508632594	e	pliers
+h1783508643823	e	to prevent; to lean forward
+L687	e	leg (of poultry), drumstick; club
+L1194	e	to be delayed
+L1125	e	disadvantage, discrimination
+h1783508628209	x0	Wir fahren um acht Uhr los.|We're setting off at eight.
+h1783508631730	e	date, arrangement to meet (with friends; for doctor/hairdresser use Termin)
+h1783508631730	x0	Ich habe heute Abend eine Verabredung mit Freunden.|I'm meeting friends tonight.
+h1783508630432	x0	Das Geschäft hat ein attraktives Sonderangebot für Kunden zum Jubiläum.|The shop has an attractive special offer for customers for its anniversary.
+h1783508639196	w	israelisch
+h1783508630247	e	-in-law (prefix): Schwiegereltern = parents-in-law
+h1783508628156	e	lemonade, soft drink
+h1783508630449	e	souvenir
+h1783508626007	e	butcher (Austria)
+h1783508626282	e	instructions for use, instruction leaflet
+h1783508623766	e	user manual, operating instructions
+h1783508627592	e	class test (written exam in class)
+h1783508628950	e	emergency exit
+h1783508630204	e	class test (Austria); schoolwork
+h1783508626608	e	ice cream (Switzerland)
+h1783508630235	e	mushroom (Bavaria / Austria)
+h1783508631706	e	bicycle (Switzerland)
+h1783508626938	e	(roast) chicken (Bavaria / Austria)
+h1783508629179	e	tomato (Austria)
+h1783508625909	e	carnival (Switzerland / SW Germany)
+h1783508632840	x0	Für viele Kinder in Deutschland ist Deutsch die Zweitsprache.|For many children in Germany, German is their second language.
+L1171-f	x0	Die Polizei sucht die Verdächtige.|The police are looking for the (female) suspect.
+L1161-f	x0	Die Angeklagte schweigt.|The (female) defendant remains silent.
+L1094-f	x0	Die Sklavin musste Tag und Nacht arbeiten.|The (female) slave had to work day and night.
+L105-f	x0	Er kam mit seiner Gattin.|He came with his wife.
+L385-f	x0	Fragen Sie Ihre Vorgesetzte.|Ask your (female) boss.
+L420-f	x0	Die Botschafterin besucht die Schule.|The (female) ambassador is visiting the school.
+L415-f	x0	Die Dozentin hält eine Vorlesung.|The (female) lecturer is giving a lecture.
+L139-f	x0	Eine Seniorin steigt in den Bus.|An elderly woman gets on the bus.
+L491-f	x0	Wir danken unserer Gastgeberin.|We thank our hostess.
+L911-f	x0	Die Autofahrerin fährt vorsichtig.|The (female) driver drives carefully.
+L347-f	x0	Die Schulleiterin hat uns begrüßt.|The (female) head teacher welcomed us.
+L1088-f	x0	Die Herrscherin regierte 30 Jahre.|The (female) ruler reigned for 30 years.
+L636-f	x0	Ich bin Vegetarierin.|I'm a vegetarian (female).
+L400-f	x0	Fragen Sie die Apothekerin.|Ask the (female) pharmacist.
+L456-f	x0	Die Verlegerin hat das Buch abgelehnt.|The (female) publisher rejected the book.
+L416-f	x0	Die Bildhauerin arbeitet mit Stein.|The (female) sculptor works with stone.
+L404-f	x0	Die Gärtnerin mäht den Rasen.|The (female) gardener mows the lawn.
+L403-f	x0	Die Bäckerin backt frisches Brot.|The (female) baker bakes fresh bread.
+L1111-f	x0	Eine Bettlerin sitzt vor der Kirche.|A (female) beggar is sitting outside the church.
+L285-f	x0	Sie ist Alkoholikerin.|She is an alcoholic.
+L887-f	x0	Die Schaffnerin kontrolliert die Fahrkarten.|The (female) conductor checks the tickets.
+L409-f	x0	Die Technikerin repariert das Gerät.|The (female) technician repairs the device.
+L1119-f	x0	Die Einwanderin besucht einen Deutschkurs.|The (female) immigrant attends a German course.
+L402-f	x0	Die Elektrikerin kommt morgen.|The (female) electrician is coming tomorrow.
+h1783508623698	x0	Ich muss zum Bankomaten gehen, um Geld abzuheben.|I have to go to the ATM to withdraw money.
+h1783508632723-adv	x0	Heute Abend bin ich zuhause.|I'm at home tonight.
+h1783508636989	e	first (of all), for now
+h1783508634042	x0	Auf der anderen Seite muss man auch bedenken, dass die Zeit schon knapp ist.|On the other hand, you also have to consider that time is already short.
+h1783508642639	e	partly
+h1783508642639	x0	Diabetes ist teilweise genetisch bedingt.|Diabetes is partly genetic.
+h1783508639006	x0	Hautveränderungen können in Verbindung mit Rheuma auftreten.|Skin changes can occur in connection with rheumatism.
+h1783508640891	x0	Er geht, ohne etwas zu sagen.|He leaves without saying anything.
+h1783508638972	x0	In diesem Zusammenhang möchte ich auf ein weiteres Problem hinweisen.|In this context I would like to point out a further problem.
+h1783508644146	e	in turn; again
+h1783508637865	x0	Der christliche Glaube ist 2000 Jahre alt.|The Christian faith is 2000 years old.
+h1783508635572	x0	Der Bürgermeister eröffnet das Stadtfest.|The mayor opens the town festival.
+h1783508639352	w	kennenlernen
+h1783508636471	e	use, deployment; commitment, effort; (emergency) call-out
+h1783508639889	e	going on (Was ist los?); off, away; come on!
+h1783508638074	e	fundamental(ly), in principle
+h1783508640786	e	not ... at all yet
+h1783508640748	e	not so much
+h1783508633441	e	at this point; in this place
+h1783508638748	e	in the sense of, in the spirit of
+h1783508629974	x0	Wirf mir bitte den Schlüssel runter!|Please throw the key down to me.
+h1783508643380	e	disposal; (court) order, injunction
+h1783508642632	e	partly (teils ... teils = partly ... partly)
+h1783508635425	e	until now, so far
+h1783508644215	e	on what; what ... for
+h1783508644847	e	overview; clear view
+h1783508644747	e	overview, general picture
+h1783508643828	e	role model, example
+h1783508643798	e	above all
+h1783508640085	e	measure; extent
+h1783508642703	x0	Der Teufel lebt in der Hölle.|The devil lives in hell.
+h1783508638759	e	essentially, basically
+h1783508635532	e	German federal parliament (Bundestag)
+h1783508638220	e	main(ly), chiefly
+h1783508637606	e	in general, generally
+h1783508643584	e	to provide/equip with; to perform (a duty)
+h1783508641613	e	to direct, to aim; sich richten nach = to go by, to follow
+h1783508633532	e	allegedly, supposedly
+h1783508640148	e	multiple; several times
+h1783508644071	e	largely, extensive(ly)
+h1783508644874	e	predominant(ly), mainly
+h1783508641422	e	virtually, as good as
+h1783508634518	e	explicit(ly)
+h1783508641137	e	care; nursing (care)
+h1783508638334	x0	Unter der Herrschaft Herzog Ernsts wurde das Schloss gebaut.|The palace was built during Duke Ernst's reign.
+h1783508640886	e	often, frequently
+h1783508644094	x0	Der viermalige Weltmeister beendet seine Sportkarriere.|The four-time world champion is ending his sporting career.
+h1783508643497	x0	Sie hat ihm einen guten Job vermittelt.|She found him a good job.
+h1783508643899	e	presentation (of a document); template, draft
+h1783508637082	x0	Es wurden nicht die erhofften Ergebnisse erzielt.|The hoped-for results were not achieved.
+h1783508644212	e	on what; of what
+h1783508634536	e	implementation; version, model
+h1783508635812	e	lasting, permanent(ly)
+h1783508638604	e	high point, peak, climax
+h1783508641533	x0	Es gab reichlich zu essen und zu trinken.|There was plenty to eat and drink.
+h1783508643928	e	chairperson
+h1783508640259	x0	Der Ministerpräsident von Hessen hat seinen Sitz in Wiesbaden.|The minister-president of Hesse is based in Wiesbaden.
+h1783508640640	e	food, nourishment
+h1783508641917	e	since then
+h1783508644368	e	access (to data, files)
+h1783508640097	e	measure, step
+h1783508643298	e	to unite, to combine
+h1783508640830	e	now, by now
+h1783508636123	x0	Ich habe dich dreimal angerufen.|I called you three times.
+h1783508633135	e	process, sequence (of events); expiry
+h1783508641229	e	plate, slab; record (vinyl)
+h1783508633674	e	request, concern
+h1783508643535	e	(doctor's) prescription; regulation, decree
+h1783508638103	e	expert report, assessment; (academic) reference
+h1783508638183	e	craft, (skilled) trade
+h1783508639456	x0	Felix muss seine Kompetenz unter Beweis stellen.|Felix has to prove his competence.
+h1783508636341	e	insight, glimpse
+h1783508637371	x0	Freilich bist du schuld gewesen, gib es endlich zu!|Of course it was your fault, just admit it!
+h1783508636168	e	darkness
+h1783508643963	e	temporary, temporarily
+h1783508643963	x0	Die Praxis ist vorübergehend geschlossen.|The practice is temporarily closed.
+h1783508635017	e	observation
+h1783508636961	e	phenomenon; appearance
+h1783508643421	e	negotiation; (court) hearing
+h1783508643863	e	occurrence; process
+h1783508638234	e	front door
+h1783508634813	e	need
+h1783508635517	e	Federal Council (Bundesrat, chamber of the states)
+h1783508638032	e	Basic Law (German constitution)
+h1783508635657	x0	In Taizé treffen sich Christen aller Konfessionen.|In Taizé Christians of all denominations meet.
+h1783508640272	x0	Der Missbrauch von Antibiotika fördert Resistenzen.|The misuse of antibiotics promotes resistance.
+h1783508637831	e	certain; a certain (person)
+h1783508643217	e	to hide, to conceal
+h1783508636529	e	insight; inspection (of files); understanding
+h1783508634485	e	to extend, to expand; to improve
+h1783508643907	e	(university) lecture
+h1783508634778	e	important, significant
+h1783508642001	x0	Man kann den pH-Wert mit Hilfe einer Skala messen.|You can measure the pH value using a scale.
+h1783508637375	x0	Radio grün sendet auf einer Frequenz von 92,4.|Radio grün broadcasts on a frequency of 92.4.
+h1783508637235	x0	Der Finanzminister stellt den neuen Haushalt vor.|The finance minister presents the new budget.
+h1783508641899	x0	Am Sonntag wollen wir segeln gehen.|On Sunday we want to go sailing.
+h1783508639017	e	Native American (dated term)
+h1783508635060	e	(of) Bern
+h1783508634826	e	to deal with, to look into
+h1783508637485	x0	Die USA führen einen Krieg gegen den Terrorismus.|The USA is waging a war against terrorism.
+h1783508634629	e	to avoid, to dodge, to evade
+h1783508641714	e	facts (of the matter), situation
+h1783508637400	e	Miss, young lady (dated)
+h1783508643473	e	to lend; to award
+h1783508635088	x0	Ich muss mir noch ein Visum beschaffen.|I still have to get hold of a visa.
+h1783508636441	e	to put in, to insert
+h1783508642501	e	strict(ly)
+h1783508636448	e	to initiate, to introduce; to induce (labour)
+h1783508641197	e	physical (of the body)
+h1783508644782	w	übergehen (in + Akk.)
+h1783508634852	e	findings, (test) results
+h1783508633966	e	medicine, medication, drug
+h1783508636939	e	pathogen (germ, virus, bacterium)
+h1783508634608	e	to abandon; to suspend, to interrupt
+h1783508637339	e	question (under study), issue
+h1783508640391	w	der Muslim
+h1783508640391	x0	Gläubige Muslime fasten im Ramadan.|Devout Muslims fast during Ramadan.
+h1783508644535	e	to put together, assemble; (sich ~ aus) to consist of
+h1783508644543	e	to put together, compile
+h1783508634781	e	significant, important
+h1783508641185	e	physical (relating to physics)
+h1783508643310	e	to unite
+h1783508643819	e	to go past, pass
+h1783508634507	e	to extend, expand
+h1783508643490	e	to reduce, decrease
+h1783508642398	e	tax-related, fiscal
+h1783508643866	x0	Er gibt vor, kein Geld zu haben.|He claims not to have any money.
+h1783508637252	x0	Ich habe den Brief nur flüchtig gelesen.|I only skimmed the letter.
+h1783508638398	x0	Das Handelsgesetzbuch regelt die Rechte und Pflichten von Kaufleuten.|The Commercial Code governs the rights and duties of merchants.
+h1783508641378	x0	Dieses Präparat ist verschreibungspflichtig.|This medication requires a prescription.
+h1783508639048	x0	Er hat sich im Krankenhaus mit einem Keim infiziert.|He caught an infection from a germ in hospital.
+h1783508642559	x0	Die Bauern bekommen Subventionen dafür, dass sie auf ihren Feldern Gras statt Getreide wachsen lassen.|Farmers receive subsidies for growing grass instead of grain on their fields.
+h1783508643786	x0	Der Wechsel wird schrittweise vollzogen.|The change is being carried out step by step.
+h1783508640923	e	operative; surgical; operational
+h1783508640923	x0	Der Tumor wurde operativ entfernt.|The tumour was removed surgically.
+L667	x0	In der Suppe sind weiße Bohnen.|There are white beans in the soup.
+L678	x0	Im Kuchen sind Mandeln.|There are almonds in the cake.
+L820	x0	In deinem Zimmer herrscht Unordnung!|Your room is a mess!
+h1783508636082	x0	Wir haben diverse Probleme besprochen.|We discussed various problems.
+L627	x0	Speisen dürfen hier nicht verzehrt werden.|Food may not be consumed here.
+h1783508635488	e	boy (southern German/Austrian)
+h1783508636264	e	spouse, husband (formal)
+h1783508636015	x0	Die Rechtschreibreform betrifft den ganzen deutschsprachigen Raum.|The spelling reform affects the whole German-speaking area.
+h1783508643958	e	to pass (of time, a crisis)
+h1783508640539	x0	Wer wird dem Chefarzt nachfolgen, wenn er in Rente geht?|Who will succeed the head physician when he retires?
+h1783508640998	x0	Auch über dreißig Jahre nach der Wiedervereinigung liegen ostdeutsche Löhne unter Westniveau.|Even more than thirty years after reunification, East German wages are below western levels.
+L359	e	to do a doctorate; to obtain a doctorate
+L407	e	doorman, hotel porter
+L740	e	pie, pâté
+L920	x0	Legen Sie bitte den Sicherheitsgurt an!|Please fasten your seat belt!
+L273	e	to be sore (skin)
+L273	x0	Die Haut ist wund.|The skin is sore.
+L564	x0	Ich mache ein Panoramabild vom See.|I'm taking a panorama picture of the lake.
+L566	e	charger (more common: das Ladegerät)
+h1783508643408	e	behaviour, way of behaving
+h1783508641840	e	school-related, academic (at school)
+h1783508635238	e	in-company, operational
+h1786962159428	x0	Das Medikament hilft gut gegen die Schmerzen.|The medication works well against the pain.
+h1783508627863	p	die Kranken
+h1783508627863	g	Pl. die Kranken
