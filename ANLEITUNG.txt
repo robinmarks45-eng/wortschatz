@@ -7,6 +7,7 @@ Fortschritt wird mit deinem Konto synchronisiert (Mac + Handy gleich). Braucht I
 Safari: Teilen → „Zum Home-Bildschirm“ für ein Icon.
 
 WEG 2 – Einzelne Datei (vor allem Android)
+Ab v7 erzeugen: python3 tools/build_single.py dist/Wortschatz-mobile.html
 Wortschatz-mobile.html aufs Handy kopieren und mit Chrome öffnen
 (Dateien-App → Datei antippen → „Öffnen mit Chrome“). Läuft komplett offline.
 iPhone: Die Dateien-App zeigt HTML nur als Vorschau OHNE JavaScript – dort funktioniert die
