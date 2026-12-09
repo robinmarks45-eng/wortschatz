@@ -5,7 +5,8 @@ Sources (paths given as arguments, all optional):
   --daily  DIR   wortschatz-daily/lessons      (mm, example, translation)
   --mit    FILE  miteinander-a1/words.json      (my, ex, exmy, en)
   --dia    DIR   deutsch-im-alltag-und-beruf/data/vocab (meaning_my, example_*, meaning_en)
-  --draft  FILE  data/my-draft.tsv (id <TAB> Myanmar meaning) written for this app, AI-drafted
+  --draft  FILE  data/my-draft.tsv (id <TAB> Myanmar meaning [<TAB> Myanmar translation of example 1])
+                 written for this app, AI-drafted; empty columns are allowed
 
 Matching is by article-stripped lemma. For sources with an English meaning the
 English must share a content word with the entry's English gloss, so a nursing
@@ -61,12 +62,14 @@ def main():
     for s in src:
         if s[2]:
             by.setdefault(s[1], []).append(s)
-    draft = {}
+    draft, draftx = {}, {}
     if a.draft and os.path.exists(a.draft):
         for line in open(a.draft, encoding='utf8'):
             if '\t' in line and not line.startswith('#'):
-                i, m = line.rstrip('\n').split('\t', 1)
-                if m.strip(): draft[i.strip()] = m.strip()
+                cols = line.rstrip('\n').split('\t')
+                i = cols[0].strip()
+                if len(cols) > 1 and cols[1].strip(): draft[i] = cols[1].strip()
+                if len(cols) > 2 and cols[2].strip(): draftx[i] = cols[2].strip()
 
     # every German example sentence with a Myanmar translation, from any source
     exmap = {}
@@ -95,6 +98,8 @@ def main():
         for i, x in enumerate(e.get('x') or []):
             t = exmap.get(sent(x[0]))
             if t: xm[str(i)] = t
+        if '0' not in xm and e['id'] in draftx and e.get('x'):
+            xm['0'] = draftx[e['id']]; stats['draftx'] = stats.get('draftx', 0) + 1
         if xm: rec['x'] = xm; stats['ex'] += len(xm)
         if best and not (e.get('x')):
             de, my = best[4][0]
