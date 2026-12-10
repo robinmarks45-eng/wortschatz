@@ -44,7 +44,7 @@ input,select,textarea{font-size:16px}</style>
   <div class="wordsgrid">
     <div style="min-width:0">
       <div class="toolbar">
-        <input type="search" id="q" placeholder="Search: German or English…" aria-label="Search">
+        <input type="search" id="q" placeholder="Search: German, English or Myanmar…" aria-label="Search">
         <select id="fKind" aria-label="Type">
           <option value="all">All</option><option value="noun">Nouns</option><option value="verb">Verbs</option>
           <option value="adj">Adjectives</option><option value="adv">Adverbs</option><option value="prep">Prepositions</option><option value="conj">Conjunctions</option><option value="pron">Pronouns</option><option value="num">Numbers</option><option value="other">Other words</option>
@@ -335,7 +335,7 @@ input,select,textarea{font-size:16px}</style>
 
 <script>
 /* Boot: load vocabulary data, then the app. APP_V must match sw.js. */
-window.APP_V='7.3.0';
+window.APP_V='7.3.1';
 (async function(){
   const v='?v='+window.APP_V;
   const get=u=>fetch(u+v).then(r=>{ if(!r.ok) throw new Error(u+' '+r.status); return r.json(); });

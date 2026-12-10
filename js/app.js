@@ -273,7 +273,62 @@ function applyGloss(mode){
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const searchNorm = v => String(v ?? '').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[„“”’‘]/g,'').replace(/\s+/g,' ').trim();
+const searchNorm = v => String(v ?? '').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[„“”’‘\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim();
+/* Search ranking (v7.3.1). Lower score = better; -1 = no match.
+   0 exact headword · 1 headword starts with · 2 word in headword · 3 inside headword
+   (3 = compound ending) · 4 exact meaning (EN/MY) · 4.5 meaning starts with · 5 word in meaning · 6 other fields
+   (plural, forms, topic) · 7 inside a headword mid-word
+   9 example sentence only — used only as a fallback when nothing else matches. */
+const SEARCH_EX = 9;
+const searchVariants = q => { const v=[q]; if(/ae|oe|ue/.test(q)) v.push(q.replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u'));
+  const t=q.replace(/^(to|a|an|the) /,''); if(t&&t!==q) v.push(t);
+  /* "strasse"/"gross" → ß spelling; headword start/whole word only (see searchScore) */
+  if(q.includes('ss')) v.push({ss:q.replace(/ss/g,'ß')}); return v; };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const WRE = new Map();
+const wordIn = (hay, q) => { let re=WRE.get(q); if(!re){ if(WRE.size>200) WRE.clear(); re=new RegExp('(^|[^a-z0-9])'+reEsc(q)); WRE.set(q,re); } return re.test(hay); };
+const ARTS = /^(der|die|das|sich|zu|ein|eine) /;
+/* Haystacks keep ß, so "essen" no longer hits "schließen"/"schießen"; a query with "ss"
+   also tries ß, but only as a whole word or word start (strasse → Straße, gross → groß). */
+const searchNormB = v => searchNorm(String(v ?? '').replace(/ß/g,'\u0001')).replace(/\u0001/g,'ß');
+function searchScore(r, qs){
+  const N=searchNormB, ck=r.w+'\u0002'+(r._e!==undefined?r._e:r.e)+'\u0002'+(r.my||'');
+  if(!r._sk||r._sk.k!==ck){ const head=N(r.w), en=N(r._e!==undefined?r._e:r.e), my=N(r.my||'');
+    r._sk={k:ck, head, bare:head.replace(ARTS,'').replace(/,.*$/,''), en, my,
+      senses:(en+';'+my).split(/[;,/()၊]+/).map(x=>x.replace(/^(to|a|an|the) /,'').replace(/ ?(ပါတယ်|တယ်|သည်)$/,'').trim()).filter(Boolean),
+      other:N([r.p,r.g,r.f,r.lay,r.reg,r.cat,r.ctx,r.lek,TP_NAME[r.tp]||''].filter(Boolean).join(' ')),
+      ex:N((r.x||[]).map(x=>x[0]).concat(r._x||[],Object.values(r.xm||{})).join(' ')) }; }
+  const {head,bare,en,my,senses,other,ex}=r._sk;
+  let best=-1; const take=n=>{ if(best<0||n<best) best=n; };
+  for(const q0 of qs){
+    if(typeof q0==='object'){ const q=q0.ss; if(head===q||bare===q) return 0;
+      if(bare.startsWith(q)||head.startsWith(q)) take(1); else if(wordIn(head,q)) take(2); continue; }
+    const q=q0;
+    if(head===q) return 0;
+    if(bare===q){ take(0.5); continue; }   /* "essen": verb before "das Essen" */
+    if(bare.startsWith(q)||head.startsWith(q)) take(1);
+    else if(wordIn(head,q)) take(2);
+    else if(bare.endsWith(q)) take(3);      /* compound tail: Abendessen, Einbahnstraße */
+    else if(head.includes(q)) take(7);      /* mid-word (schliessen ⊃ essen): weak */
+    if(best>=0&&best<4) continue;
+    if(senses.includes(q)) { take(4); continue; }
+    if(senses.some(x=>x.startsWith(q))) { take(4.5); continue; }
+    if(wordIn(en,q)||(my&&my.includes(q))) { take(5); continue; }
+    if(wordIn(other,q)) { take(6); continue; }
+    if(ex.includes(q)) take(SEARCH_EX);
+  }
+  return best;
+}
+/* filter + rank: headword/meaning hits first; examples only if nothing else matched */
+function searchRank(arr, q, tieSort){
+  const qs=searchVariants(q), hit=[];
+  for(const r of arr){ const s=searchScore(r,qs); if(s>=0) hit.push([s,r]); }
+  const main=hit.filter(h=>h[0]<SEARCH_EX), use=main.length?main:hit;
+  use.sort((a,b)=>a[0]-b[0]||tieSort(a[1],b[1]));
+  const out=use.map(h=>h[1]); out.exOnly=!main.length&&hit.length>0; return out;
+}
+const LVO = r => { const i=LEVELS.indexOf(r.L); return i<0?99:i; };
+const studyOrder = (a,b) => LVO(a)-LVO(b) || (a.o||0)-(b.o||0);
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000)/864e5); };
 const dayKey = n => new Date(n*864e5).toISOString().slice(0,10);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
@@ -560,7 +615,7 @@ function renderAll(){ renderLevels(); renderTabs(); }
 /* ---------------- word list ---------------- */
 ['#q','#fKind','#fStatus','#fSort','#fAll','#fLek','#fTopic','#fPri'].forEach(s => $(s).addEventListener('input', () => { UI.limit=150; renderList(); }));
 function filtered(){
-  const q=searchNorm($('#q').value); const all=$('#fAll').checked; const tpc=$('#fTopic').value; const pri=$('#fPri').value; const k=$('#fKind').value, st=$('#fStatus').value, sort=$('#fSort').value, lek=$('#fLek').value;
+  const q=searchNorm($('#q').value); const all=$('#fAll').checked || !!q; const tpc=$('#fTopic').value; const pri=$('#fPri').value; const k=$('#fKind').value, st=$('#fStatus').value, sort=$('#fSort').value, lek=$('#fLek').value;
   let arr = (all ? ALL() : DATA[UI.lv]).filter(r=>!isPhrase(r));
   const notes = Store.get('notes-'+UI.lv).w;
   arr = arr.filter(r => {
@@ -570,8 +625,9 @@ function filtered(){
     if(lek && !all && r.lek!==lek) return false;
     if(st!=='all'){ if(st==='star'){ if(!isStar(r)) return false; } else if(st==='weak'){ if(!isWeak(r)) return false; }
       else if(st==='noted'){ if(!Store.get('notes-'+r.L).w[r.id]) return false; } else if(status(r)!==st) return false; }
-    if(q){ const ex=(r.x||[]).flat().join(' '); const hay=searchNorm([r.w,r.e,r.lay,r.reg,r.cat,r.ctx,r.p,r.g,r.lek,r.src,TP_NAME[r.tp]||'',ex].filter(Boolean).join(' ')); if(!hay.includes(q)) return false; }
     return true; });
+  if(q){ const az=(a,b)=>a.w.replace(/^(der|die|das)\s+/,'').localeCompare(b.w.replace(/^(der|die|das)\s+/,''),'de'), fq=(a,b)=>(b.fq||0)-(a.fq||0);
+    return searchRank(arr, q, sort==='az'?az : sort==='freq'?fq : (a,b)=>studyOrder(a,b)||fq(a,b)); }
   if(sort==='az') arr=arr.slice().sort((a,b)=>a.w.replace(/^(der|die|das)\s+/,'').localeCompare(b.w.replace(/^(der|die|das)\s+/,''),'de'));
   else if(sort==='freq') arr=arr.slice().sort((a,b)=>(b.fq||0)-(a.fq||0));
   return arr;
@@ -586,7 +642,8 @@ function renderList(){
   const priSel=$('#fPri'); priSel.hidden = !($('#fAll').checked || DATA[UI.lv].some(r=>r.pri)); if(priSel.hidden) priSel.value='';
   $('#myTools').hidden = UI.lv!=='MY';
   const arr=filtered(); const shown=arr.slice(0,UI.limit);
-  $('#count').textContent = $('#fAll').checked ? `${arr.length} results in all levels` + ($('#fTopic').value?` · ${TP_NAME[$('#fTopic').value]}`:'') : `${arr.length} of ${DATA[UI.lv].filter(r=>!isPhrase(r)).length} · ${LV_NAME[UI.lv]} (${LV_SRC[UI.lv]})` + (DATA[UI.lv].some(r=>r.pri)?' · Core/Useful/Extended = study priority':'');
+  const qOn=!!searchNorm($('#q').value);
+  $('#count').textContent = qOn ? `${arr.length} results in all levels`+(arr.exOnly?' · found only in example sentences':'') : $('#fAll').checked ? `${arr.length} results in all levels` + ($('#fTopic').value?` · ${TP_NAME[$('#fTopic').value]}`:'') : `${arr.length} of ${DATA[UI.lv].filter(r=>!isPhrase(r)).length} · ${LV_NAME[UI.lv]} (${LV_SRC[UI.lv]})` + (DATA[UI.lv].some(r=>r.pri)?' · Core/Useful/Extended = study priority':'');
   $('#list').innerHTML = shown.length ? shown.map(r => { const s=status(r);
     return `<div class="row" role="button" tabindex="0" data-id="${r.id}" aria-current="${UI.sel===r.id}"><span class="gdot ${gclass(r)}"></span>
       <span style="min-width:0"><span class="w">${wordHTML(r)}</span> ${r.L!==UI.lv?`<span class="tag">${r.L}</span>`:''} ${r.pri?`<span class="tag pri ${r.pri}">${r.pri==='core'?'Core':r.pri==='useful'?'Useful':'Extended'}</span>`:''}<br><span class="e">${esc(r.e||'')}</span></span>
@@ -689,7 +746,7 @@ function renderDetail(open){
 /* ---------------- phrases ---------------- */
 let PHRASE_ROLE='';
 function phraseBase(){
-  let arr=($('#pAll').checked?ALL():DATA[UI.lv]).filter(isPhrase);
+  let arr=($('#pAll').checked||searchNorm($('#pq').value)?ALL():DATA[UI.lv]).filter(isPhrase);
   if(PHRASE_ROLE) arr=arr.filter(r=>r.role===PHRASE_ROLE);
   return arr;
 }
@@ -706,10 +763,7 @@ function phraseFiltered(){
   if(tpc) arr=arr.filter(r=>r.tp===tpc);
   if(ctx) arr=arr.filter(r=>(r.cat||r.ctx||'')===ctx);
   if(st!=='all') arr=arr.filter(r=> st==='star'?isStar(r) : st==='weak'?isWeak(r) : status(r)===st);
-  if(q) arr=arr.filter(r=>{
-    const ex=(r.x||[]).flat().join(' ');
-    return searchNorm([r.w,r.e,r.lay,r.reg,r.ctx,r.cat,r.src,ex].filter(Boolean).join(' ')).includes(q);
-  });
+  if(q) return searchRank(arr, q, sort==='az'?(a,b)=>a.w.localeCompare(b.w,'de'):studyOrder);
   if(sort==='az') arr=arr.slice().sort((a,b)=>a.w.localeCompare(b.w,'de'));
   return arr;
 }
@@ -1332,7 +1386,7 @@ function loadMine(){
   DATA.MY = items.map((r,i)=>Object.assign({}, r, {L:'MY', o:i}));
   DATA.MY.forEach(r=>{ BYID[r.id]=r; });
 }
-function saveMine(){ Store.get('mine').items = DATA.MY.map(r=>{ const c=Object.assign({},r); delete c.L; delete c.o; return c; }); Store.touch('mine'); loadMine(); }
+function saveMine(){ Store.get('mine').items = DATA.MY.map(r=>{ const c=Object.assign({},r); delete c.L; delete c.o; delete c._sk; return c; }); Store.touch('mine'); loadMine(); }
 function makeEntry(de, en, ex, exen, lek, tp, pl){
   de=String(de||'').trim(); en=String(en||'').trim(); if(!de) return null;
   const r={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), w:de, e:en, lek:lek||'My list', tp:tp||'GW', src:'Own list'};
@@ -1720,5 +1774,5 @@ renderAll();
 Store.connect();
 window.WS = { DATA, BYID, LEVELS, LV_NAME, TOPICS, TP_NAME, Store, TTS, AUDIO, SR, UI, $, esc, PLAY, today, dayKey, shuffle, isPhrase, kindOf,
   getS, status, mark, logDay, grade, isWeak, wordHTML, sayWord, saveUI, renderAll, renderTabs, renderDetail, toast, applySettings, setS:(k,v)=>{ Store.get('meta').settings[k]=v; Store.touch('meta'); },
-  openWordModal, fsrsNext, searchNorm, normDE, ALL, DOCS, startSession, loadMine };
+  openWordModal, fsrsNext, searchNorm, searchScore, searchRank, normDE, ALL, DOCS, startSession, loadMine };
 })();
