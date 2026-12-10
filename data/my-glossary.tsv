@@ -1,0 +1,34 @@
+# Myanmar glossary for the app: grammar terms and translation conventions (v7.2).
+# term<TAB>Myanmar<TAB>status<TAB>note
+# status: standard = traditional Myanmar grammar term (school grammar); convention = choice made for this app.
+# Grammar notes go in vocab.json field `n` (English), not into the Myanmar meaning.
+noun	နာမ်	standard	
+pronoun	နာမ်စား	standard	
+verb	ကြိယာ	standard	
+adjective	နာမဝိသေသန	standard	
+adverb	ကြိယာဝိသေသန	standard	
+conjunction	သမ္ဗန္ဓ	standard	
+interjection	အာမေဍိတ်	standard	
+particle	ပစ္စည်း	standard	
+masculine	ပုလ္လိင်	standard	not ပုလိင်
+feminine	ဣတ္ထိလိင်	standard	
+neuter	နပုလ္လိင်	standard	not နပုံသက်လိင်
+singular	ဧကဝုစ်	standard	
+plural	ဗဟုဝုစ်	standard	
+subject	ကတ္တား	standard	
+object	ကံ	standard	
+sentence	ဝါကျ	standard	
+tense	ကာလ	standard	
+present tense	ပစ္စုပ္ပန်ကာလ	standard	
+past tense	အတိတ်ကာလ	standard	
+future tense	အနာဂတ်ကာလ	standard	
+article (der/die/das, ein/eine)	article	convention	no settled Myanmar term; keep English or der/die/das
+preposition	preposition (ဝိဘတ်)	convention	Myanmar ဝိဘတ် are postpositions; keep the German word in notes
+case (Nominativ/Akkusativ/Dativ/Genitiv)	Nominativ / Akkusativ / Dativ / Genitiv	convention	keep German names, they are what the course books use
+Sie (polite you)	ခင်ဗျား	convention	female speaker could say ရှင်; app uses ခင်ဗျား throughout
+du (familiar you)	မင်း	convention	
+ich	ကျွန်တော်	convention	ကျွန်မ only when the German sentence is clearly a woman speaking
+register	spoken polite (…တယ်၊ …ပါ)	convention	not literary (…သည်) in example sentences; meanings may use …သည် for verbs
+numbers in sentences	Myanmar digits (၁၂၀)	convention	
+foreign names	keep Latin script (Berlin, Max)	convention	common nouns are translated or transliterated
+medical terms	English allowed in MED/clinical entries	convention	Myanmar doctors learned medicine in English
