@@ -276,7 +276,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const searchNorm = v => String(v ?? '').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[„“”’‘\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim();
 /* Search ranking (v7.3.1). Lower score = better; -1 = no match.
    0 exact headword · 1 headword starts with · 2 word in headword · 3 inside headword
-   (3 = compound ending) · 4 exact meaning (EN/MY) · 5 word in meaning · 6 other fields
+   (3 = compound ending) · 4 exact meaning (EN/MY) · 4.5 meaning starts with · 5 word in meaning · 6 other fields
    (plural, forms, topic) · 7 inside a headword mid-word
    9 example sentence only — used only as a fallback when nothing else matches. */
 const SEARCH_EX = 9;
@@ -295,7 +295,7 @@ function searchScore(r, qs){
   const N=searchNormB, ck=r.w+'\u0002'+(r._e!==undefined?r._e:r.e)+'\u0002'+(r.my||'');
   if(!r._sk||r._sk.k!==ck){ const head=N(r.w), en=N(r._e!==undefined?r._e:r.e), my=N(r.my||'');
     r._sk={k:ck, head, bare:head.replace(ARTS,'').replace(/,.*$/,''), en, my,
-      senses:(en+';'+my).split(/[;,/()]+/).map(x=>x.replace(/^(to|a|an|the) /,'').trim()).filter(Boolean),
+      senses:(en+';'+my).split(/[;,/()၊]+/).map(x=>x.replace(/^(to|a|an|the) /,'').replace(/ ?(ပါတယ်|တယ်|သည်)$/,'').trim()).filter(Boolean),
       other:N([r.p,r.g,r.f,r.lay,r.reg,r.cat,r.ctx,r.lek,TP_NAME[r.tp]||''].filter(Boolean).join(' ')),
       ex:N((r.x||[]).map(x=>x[0]).concat(r._x||[],Object.values(r.xm||{})).join(' ')) }; }
   const {head,bare,en,my,senses,other,ex}=r._sk;
@@ -312,6 +312,7 @@ function searchScore(r, qs){
     else if(head.includes(q)) take(7);      /* mid-word (schliessen ⊃ essen): weak */
     if(best>=0&&best<4) continue;
     if(senses.includes(q)) { take(4); continue; }
+    if(senses.some(x=>x.startsWith(q))) { take(4.5); continue; }
     if(wordIn(en,q)||(my&&my.includes(q))) { take(5); continue; }
     if(wordIn(other,q)) { take(6); continue; }
     if(ex.includes(q)) take(SEARCH_EX);
