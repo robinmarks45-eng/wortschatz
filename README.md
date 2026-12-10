@@ -15,6 +15,16 @@ frequency bands. Wortschatz is the main daily-life app; Miteinander A1 stays the
 | **Skills** | Progress shows listening, dictation and shadowing results separately. |
 | **Import from Wortschatz Daily** | Settings → *Import Daily backup*: Known/Studied/Weak marks become FSRS states on the same words (never overwrites existing progress), notes are copied. |
 
+## What v7.3.1 fixes (search)
+
+| Area | What it does |
+|---|---|
+| **Search ranks headwords first** | Exact German word → word starting with the query → word inside a compound → English/Myanmar meaning → plural, forms, topic. Example sentences are searched only when nothing else matches (the count line then says *found only in example sentences*). Before, every word whose example contained the query matched, in study order, so `arm` listed *um, vier, bekommen …* before *der Arm*. |
+| **All levels while searching** | Typing a query searches A1–MED and your own words; the level tag shows where a hit lives. Before, only the open level was searched unless *all levels* was ticked, so *Haus* could not be found from B2. |
+| **English and Myanmar both** | Meanings are searched in both languages whatever the gloss setting. |
+| **Spelling** | `ss` finds `ß` (strasse → Straße, gross → groß) but `essen` no longer finds *schließen*; `ae/oe/ue` find ä/ö/ü; leading *to / a / the* is ignored (`to eat`). |
+| **Missing verbs** | essen, leben, kosten, fernsehen, nutzen (`v731-*`) were missing because the noun with the same spelling (das Essen …) had swallowed them; *der Nutzen* had the verb's Myanmar meaning. |
+
 ## What v7.3 adds
 
 | Area | What it does |

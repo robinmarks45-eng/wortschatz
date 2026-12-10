@@ -83,6 +83,28 @@ await page.click('#mrNext'); await page.click('#mrClose');
 await page.evaluate(() => { WS.UI.tab = 'cards'; WS.renderTabs(); });
 await page.evaluate(() => WS.startSession({ queue: [Object.values(WS.BYID).find(r => r.my && r.L === 'A1')] }));
 await page.click('#cFlip'); const back = await page.locator('#back').innerText(); ok(/[က-႟]/.test(back), 'Myanmar on card back');
+// search (v7.3.1 regression): headword first, all levels, examples only as fallback
+await page.evaluate(() => { WS.UI.tab = 'words'; WS.UI.lv = 'B2'; WS.renderAll(); });
+const srch = async q => { await page.fill('#q', q); await page.waitForTimeout(150);
+  return page.evaluate(() => [...document.querySelectorAll('#list .row .w')].map(x => x.textContent.trim())); };
+const firstIs = async (q, w) => { const l = await srch(q); ok(l[0] === w, `search "${q}" → ${l[0]} (want ${w})`); return l; };
+await firstIs('Haus', 'das Haus');          // A1 word found while B2 is open
+await firstIs('arm', 'der Arm');            // not "warm"/"Darm" from examples first
+await firstIs('Arzt', 'der Arzt');
+await firstIs('essen', 'essen');            // verb exists; not "schließen" (ß ≠ ss)
+ok(!(await srch('essen')).includes('schließen'), 'essen does not match schließen');
+await firstIs('Strasse', 'die Straße');
+await firstIs('Schluessel', 'der Schlüssel');
+await firstIs('doctor', 'der Arzt');
+await firstIs('to eat', 'essen');
+await firstIs('ဆရာဝန်', 'der Arzt');
+const sc = await page.evaluate(() => { const r = Object.values(WS.BYID).find(r => r.w === 'bekommen');
+  return [WS.searchScore(r, ['bekommen']), WS.searchScore(r, ['haus'])]; });
+ok(sc[0] === 0 && (sc[1] === -1 || sc[1] === 9), 'example-only hit scores as fallback ' + sc);
+const fb = await srch('Fahrkarte'); ok(fb.length && !fb.includes('die'), 'example matches hidden when headwords match');
+const exOnly = await page.evaluate(() => { const w = WS.searchRank(Object.values(WS.BYID), 'zzqx', (a,b)=>0); return w.length; });
+ok(exOnly === 0, 'no match → empty');
+await page.fill('#q', '');
 ok(errors.length === 0, 'no JS errors: ' + errors.join(' | '));
 console.log(`smoke: ${pass} passed, ${fail} failed`);
 await browser.close();
