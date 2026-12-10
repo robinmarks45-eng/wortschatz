@@ -7,11 +7,18 @@ Sources (paths given as arguments, all optional):
   --dia    DIR   deutsch-im-alltag-und-beruf/data/vocab (meaning_my, example_*, meaning_en)
   --draft  FILE  data/my-draft.tsv (id <TAB> Myanmar meaning [<TAB> Myanmar translation of example 1])
                  written for this app, AI-drafted; empty columns are allowed
+  --draftx FILE  data/my-draft-x.tsv (id <TAB> example index <TAB> Myanmar translation), for the
+                 second and later examples (index 1, 2 …); index 0 is allowed when the draft has none
+  --fixes  FILE  data/my-fixes.tsv (id <TAB> field <TAB> value [<TAB> status <TAB> note]), field m or
+                 x0, x1 …; corrections from review. They win over every source (source code r).
+                 Default: data/my-fixes.tsv if it exists. Rows with an empty value are ignored.
 
 Matching is by article-stripped lemma. For sources with an English meaning the
 English must share a content word with the entry's English gloss, so a nursing
 sense ("Schicht = shift") is not pasted onto a different sense ("Schicht = layer").
 Output per id: {"m": meaning, "s": source code, "x": {exampleIndex: translation}, "xa": [de, my] extra example}
+Source codes: d daily, m miteinander, n deutsch-im-alltag, c draft, r review fix.
+Example translations from the sibling apps win over drafts; review fixes win over everything.
 """
 import argparse, glob, json, os, re, sys
 
@@ -39,6 +46,7 @@ def main():
     ap.add_argument('--vocab', default='data/vocab.json')
     ap.add_argument('--out', default='data/my.json')
     ap.add_argument('--daily'); ap.add_argument('--mit'); ap.add_argument('--dia'); ap.add_argument('--draft')
+    ap.add_argument('--draftx'); ap.add_argument('--fixes', default='data/my-fixes.tsv')
     a = ap.parse_args()
     V = json.load(open(a.vocab, encoding='utf8'))
     entries = [e for lv, arr in V.items() for e in arr if 'w' in e]
@@ -71,6 +79,20 @@ def main():
                 if len(cols) > 1 and cols[1].strip(): draft[i] = cols[1].strip()
                 if len(cols) > 2 and cols[2].strip(): draftx[i] = cols[2].strip()
 
+    draftxx = {}
+    if a.draftx and os.path.exists(a.draftx):
+        for line in open(a.draftx, encoding='utf8'):
+            if '\t' in line and not line.startswith('#'):
+                cols = line.rstrip('\n').split('\t')
+                if len(cols) > 2 and cols[2].strip(): draftxx[(cols[0].strip(), cols[1].strip())] = cols[2].strip()
+    fixes = {}
+    if a.fixes and os.path.exists(a.fixes):
+        for line in open(a.fixes, encoding='utf8'):
+            if '\t' in line and not line.startswith('#'):
+                cols = line.rstrip('\n').split('\t')
+                if len(cols) > 2 and cols[2].strip() and re.fullmatch(r'm|x\d+', cols[1].strip()):
+                    fixes.setdefault(cols[0].strip(), {})[cols[1].strip()] = cols[2].strip()
+
     # every German example sentence with a Myanmar translation, from any source
     exmap = {}
     for s in src:
@@ -100,6 +122,14 @@ def main():
             if t: xm[str(i)] = t
         if '0' not in xm and e['id'] in draftx and e.get('x'):
             xm['0'] = draftx[e['id']]; stats['draftx'] = stats.get('draftx', 0) + 1
+        for i in range(len(e.get('x') or [])):
+            if str(i) not in xm and (e['id'], str(i)) in draftxx:
+                xm[str(i)] = draftxx[(e['id'], str(i))]; stats['draftx2'] = stats.get('draftx2', 0) + 1
+        for f, v in fixes.get(e['id'], {}).items():
+            if f == 'm': rec['m'] = v; rec['s'] = 'r'
+            elif int(f[1:]) < len(e.get('x') or []): xm[f[1:]] = v
+            else: continue
+            stats['fix'] = stats.get('fix', 0) + 1
         if xm: rec['x'] = xm; stats['ex'] += len(xm)
         if best and not (e.get('x')):
             de, my = best[4][0]

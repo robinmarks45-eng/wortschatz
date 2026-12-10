@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Apply data/fixes.tsv to data/vocab.json.
 
-Format: id <TAB> field <TAB> value. Fields: e, w, a, t, p (plural), g (grammar note), x0.
+Format: id <TAB> field <TAB> value. Fields: e, w, a, t, p (plural), g (grammar note), n (usage note shown on the card), x0.
 x0 replaces the first example; its value is "German|English".
 An empty value deletes the field (not allowed for x0). Later lines win.
 Idempotent; prints a summary and exits 1 if an id is unknown."""
 import json, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-FIELDS = {'e', 'w', 'a', 't', 'p', 'g', 'x0'}
+FIELDS = {'e', 'w', 'a', 't', 'p', 'g', 'n', 'x0'}
 V = json.load(open(root / 'data/vocab.json', encoding='utf8'))
 fixes = {}
 for n, line in enumerate(open(root / 'data/fixes.tsv', encoding='utf8'), 1):
