@@ -1,6 +1,6 @@
 /* Wortschatz plus (v7): Myanmar layer settings, frequency bands, Reader (tap-to-gloss),
    Listening (numbers & times, sentence dictation, shadowing with recording, sound pairs),
-   import from Wortschatz Daily. Uses the internals that js/app.js exposes as window.WS. */
+   import from Wortschatz Daily, Review Myanmar (v7.2). Uses the internals that js/app.js exposes as window.WS. */
 (() => {
 'use strict';
 const W = window.WS; if(!W) return;
@@ -416,12 +416,83 @@ function showPair(){
     $('#mp1').onclick=()=>sayAt(it.p[1],0.85); $('#mp2').onclick=()=>sayAt(it.p[2],0.85); $('#mpN').onclick=()=>{ R.i++; showPair(); }; });
 }
 
+
+/* ================= Review Myanmar (v7.2) =================
+   Walk through Myanmar meanings and example translations, most frequent words first.
+   Each field (m = meaning, x0, x1 … = example translations) gets OK / Unnatural / Needs context / Fix.
+   Kept in localStorage under wsAB:myreview; export = TSV in the data/my-fixes.tsv format
+   (id, field, value, status, note). Rows without a value are review marks only; build_my.py ignores them. */
+const MR_KEY='wsAB:myreview';
+const MR = { i:0, set:'todo', list:null };
+const mrDB = () => { try{ return JSON.parse(localStorage.getItem(MR_KEY)||'{}'); }catch(e){ return {}; } };
+const mrSave = d => { try{ localStorage.setItem(MR_KEY, JSON.stringify(d)); }catch(e){ W.toast('Storage full – review not saved'); } };
+const MR_ST = [['ok','OK'],['unnatural','Unnatural'],['context','Needs context'],['fix','Fix']];
+function mrFields(r){ const f=[['m', r.my, r._e, r.w]]; (r.x||[]).forEach((x,i)=>{ const my=r.xm && r.xm[i]; if(my) f.push(['x'+i, my, r._x ? r._x[i] : '', x[0]]); }); return f; }
+function mrList(){
+  const db=mrDB(); const set=MR.set;
+  return entries().filter(r=>r.my && r.L!=='MY' && r.id && !String(r.id).startsWith('my'))
+    .filter(r=>{ const d=db[r.id]; if(set==='all') return true; if(set==='flag') return d && Object.values(d).some(v=>v.s!=='ok');
+      if(set==='draft' && r.mys!=='c') return false; return !d || !d.m; })
+    .sort((a,b)=>(b.fq||0)-(a.fq||0));
+}
+function mrOpen(){ MR.list=mrList(); MR.i=0; $('#myReview').hidden=false; $('#mrSet').value=MR.set; mrShow(); }
+function mrShow(){
+  const A=$('#mrArea'); const L=MR.list||[]; $('#mrCount').textContent = L.length ? `${MR.i+1} / ${L.length}` : '';
+  const done=Object.keys(mrDB()).length;
+  if(!L.length){ A.innerHTML=`<p class="hint">Nothing in this list. Reviewed so far: ${done} entries.</p>`; return; }
+  const r=L[Math.min(MR.i, L.length-1)]; const d=mrDB()[r.id]||{};
+  const rows=mrFields(r).map(([f,my,en,de])=>{ const v=d[f]||{};
+    return `<div class="panel" style="margin:8px 0" data-f="${f}">
+      <div class="mysrc">${f==='m'?'Meaning':'Example '+(+f.slice(1)+1)}${v.s?` · <b>${esc(v.s)}</b>`:''}</div>
+      <div style="font-weight:600">${esc(de)}</div><div class="hint" style="margin:2px 0">${esc(en||'')}</div>
+      <div style="font-size:1.1rem;margin:4px 0">${esc(v.v||my)}</div>
+      <div class="lst-tools">${MR_ST.map(([k,l])=>`<button class="btn ${v.s===k?'':'ghost'} sm" data-s="${k}">${l}</button>`).join('')}</div>
+      <div class="mrfix" ${v.s==='fix'||v.s==='unnatural'||v.s==='context'?'':'hidden'}>
+        <textarea class="notebook" style="min-height:60px" data-v placeholder="Better Myanmar (optional for Unnatural / Needs context)">${esc(v.v||'')}</textarea>
+        <input class="answer" style="text-align:left;max-width:none" data-n placeholder="Note (optional)" value="${esc(v.n||'')}">
+        <div class="actions" style="margin-top:4px"><button class="btn sm" data-save>Save</button></div></div></div>`; }).join('');
+  A.innerHTML = `<div style="font-size:1.25rem;font-weight:700">${esc(r.w)} <span class="mysrc">${esc(r.L)} · source ${esc(r.mys||'?')}</span></div>${rows}
+    <div class="actions"><button class="btn ghost sm" id="mrPrev">← Back</button><button class="btn ghost sm" id="mrAllOk">All OK → next</button><button class="btn sm" id="mrNext">Next →</button></div>`;
+  const put=(f,val)=>{ const db=mrDB(); db[r.id]=db[r.id]||{}; if(val) db[r.id][f]=Object.assign({t:W.today()},val); else delete db[r.id][f]; if(!Object.keys(db[r.id]).length) delete db[r.id]; mrSave(db); };
+  A.querySelectorAll('[data-f]').forEach(box=>{ const f=box.dataset.f;
+    box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const k=b.dataset.s;
+      if(k==='ok'){ put(f,{s:'ok'}); mrShow(); return; }
+      box.querySelector('.mrfix').hidden=false; box.querySelector('[data-v]').focus();
+      box.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('ghost', x!==b)); box.dataset.pick=k; });
+    box.querySelector('[data-save]').onclick=()=>{ const v=box.querySelector('[data-v]').value.trim(), n=box.querySelector('[data-n]').value.trim();
+      let k=box.dataset.pick || (d[f]&&d[f].s) || 'fix'; if(k==='ok') k='fix';
+      if(k==='fix' && !v){ W.toast('Type the corrected Myanmar first.'); return; }
+      put(f,{s:k, v:v||undefined, n:n||undefined}); mrShow(); };
+  });
+  $('#mrPrev').onclick=()=>{ MR.i=Math.max(0,MR.i-1); mrShow(); };
+  $('#mrNext').onclick=()=>{ MR.i=Math.min(L.length-1,MR.i+1); mrShow(); };
+  $('#mrAllOk').onclick=()=>{ for(const [f] of mrFields(r)) if(!(d[f]&&d[f].s)) put(f,{s:'ok'}); MR.i=Math.min(L.length-1,MR.i+1); mrShow(); };
+}
+function mrTSV(){
+  const db=mrDB(); const clean=s=>String(s||'').replace(/[\t\r\n]+/g,' ').trim();
+  const out=['# Wortschatz Review Myanmar export '+new Date().toISOString().slice(0,10)+' · id<TAB>field<TAB>value<TAB>status<TAB>note · rows without value are review marks only'];
+  for(const id of Object.keys(db).sort()) for(const f of Object.keys(db[id]).sort()){ const v=db[id][f]; out.push([id,f,clean(v.v),v.s,clean(v.n)].join('\t')); }
+  return out.join('\n')+'\n';
+}
+async function mrExport(){
+  const txt=mrTSV(); const n=txt.split('\n').length-2; if(n<1){ W.toast('Nothing reviewed yet.'); return; }
+  const fname='my-review-'+W.dayKey(W.today())+'.tsv';
+  try{ const file=new File([txt], fname, {type:'text/tab-separated-values'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Review Myanmar'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/tab-separated-values'})); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); W.toast(n+' rows saved: '+fname); return; }catch(e){}
+  try{ await navigator.clipboard.writeText(txt); W.toast(n+' rows copied to clipboard'); }catch(e){ W.toast('Saving is not possible here'); }
+}
+{ const b=$('#bMyReview'); if(b) b.onclick=()=>{ $('#settings').hidden=true; mrOpen(); };
+  const c=$('#mrClose'); if(c) c.onclick=()=>{ $('#myReview').hidden=true; };
+  const x=$('#mrExport'); if(x) x.onclick=mrExport;
+  const s=$('#mrSet'); if(s) s.onchange=e=>{ MR.set=e.target.value; MR.list=mrList(); MR.i=0; mrShow(); }; }
+
 /* ================= wire-up ================= */
 window.WSP = {
   render(tab){ if(tab==='reader') renderReader(); if(tab==='listen') renderListen(); },
   todayExtra, progressExtra,
   // exposed for tests
-  _t:{ num, numItem, numOK, diffWords, lookup:t=>{ if(!FORM.size) buildForms(); return lookup(t); }, bandOf, importDaily, graded }
+  _t:{ num, numItem, numOK, diffWords, mrList, mrTSV, lookup:t=>{ if(!FORM.size) buildForms(); return lookup(t); }, bandOf, importDaily, graded }
 };
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-subtab]'); if(b && !['reader','listen'].includes(b.dataset.subtab)){ if(REC) releaseMic(); } });
 if(UI.tab==='reader'||UI.tab==='listen') W.renderTabs();

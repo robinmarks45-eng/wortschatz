@@ -68,6 +68,17 @@ const imp = await page.evaluate(() => { const before = Object.keys(WS.Store.get(
   WSP._t.importDaily({ words: { a: { de: 'gehen' }, b: { de: 'der Tisch' }, c: { de: 'xyzunknown' } }, progress: { a: { status: 'known', reps: 2 }, b: { status: 'weak' }, c: { status: 'known' } }, notes: { a: 'meine Notiz' } });
   return [before, Object.keys(WS.Store.get('srs-A1').c).length]; });
 ok(imp[1] - imp[0] === 2, 'daily import ' + imp);
+// Review Myanmar (v7.2)
+await page.click('#openSettings'); await page.click('#bMyReview');
+ok(await page.locator('#myReview').isVisible(), 'review modal open');
+ok(await page.locator('#mrArea [data-f="m"]').count() === 1, 'review meaning row');
+await page.locator('#mrArea [data-f="m"] [data-s="ok"]').click();
+await page.locator('#mrArea [data-f="x0"] [data-s="fix"]').click();
+await page.fill('#mrArea [data-f="x0"] [data-v]', 'စမ်းသပ်ချက်');
+await page.locator('#mrArea [data-f="x0"] [data-save]').click();
+const tsv = await page.evaluate(() => WSP._t.mrTSV());
+ok(/\tm\t\tok\t/.test(tsv) && /\tx0\tစမ်းသပ်ချက်\tfix\t/.test(tsv), 'review TSV rows');
+await page.click('#mrNext'); await page.click('#mrClose');
 // cards session with Myanmar meaning on the back
 await page.evaluate(() => { WS.UI.tab = 'cards'; WS.renderTabs(); });
 await page.evaluate(() => WS.startSession({ queue: [Object.values(WS.BYID).find(r => r.my && r.L === 'A1')] }));

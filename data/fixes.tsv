@@ -431,3 +431,26 @@ h1783508635238	e	in-company, operational
 h1786962159428	x0	Das Medikament hilft gut gegen die Schmerzen.|The medication works well against the pain.
 h1783508627863	p	die Kranken
 h1783508627863	g	Pl. die Kranken
+# v7.2: grammar notes moved out of the Myanmar meanings (field n = English note shown on the card)
+h1783508614414	n	Definite article for feminine nouns and all plurals (die Frau, die Kinder); also "this/that one".
+h1783508614381	n	Also the neuter definite article (das Kind).
+h1783508614783	n	Also an empty subject: Es regnet. Es gibt …
+h1783508614615	n	Indefinite article: ein (der/das nouns), eine (die nouns). As a pronoun: einer, eine, eins. · alt: “Ist hier jemand…”
+h1783508616962	n	Reflexive pronoun for er/sie/es/Sie/sie (pl.). Others: mich/mir, dich/dir, uns, euch.
+h1783508614750	n	Also replaces any der-noun: Wo ist der Schlüssel? – Hier ist er.
+h1783508633402	n	am = an dem: am Montag, am Bahnhof.
+h1783508638655	n	im = in dem: im Kino, im Mai.
+h1783508614425	n	Dative of du. Accusative: dich.
+h1783508614409	n	Accusative of du. Dative: dir.
+h1783508615582	n	Accusative of er. Dative: ihm.
+h1783508622373	n	Dative of wer (wer – wen – wem).
+h1783508616334	n	Polite "would like": ich möchte, du möchtest, er/sie möchte.
+h1783508620392	n	das erste Mal = the first time; zum ersten Mal; jedes Mal. · einmal
+h1783508635932	n	Dative plural of the relative pronoun: die Leute, denen ich helfe.
+h1783508618606	n	warten auf → darauf warten; sich freuen auf → sich darauf freuen.
+h1783508635733	n	denken an → daran denken.
+h1783508620355	n	Lust haben (auf etw. / etw. zu tun) = to feel like (doing) sth.
+L1	n	getrennt zahlen = to pay separately (in a restaurant).
+h1783508617481	n	Es tut weh. / Mir tut der Kopf weh.
+h1783508631204	n	Adjective noun: der Tote / ein Toter, die Tote / eine Tote.
+h1783508627863	n	Adjective noun: der Kranke / ein Kranker, die Kranke / eine Kranke.
