@@ -3,7 +3,7 @@
    - versioned assets (?v=…): cache first (a new version = a new URL)
    - icons/fonts: cache first
    Bump VERSION together with window.APP_V in index.html. */
-const VERSION='7.1.0';
+const VERSION='7.2.0';
 const CACHE='wortschatz-'+VERSION;
 const V='?v='+VERSION;
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png',

@@ -291,6 +291,9 @@ input,select,textarea{font-size:16px}</style>
   <h4 style="margin:16px 0 6px">From Wortschatz Daily</h4>
   <p class="hint" style="margin-top:0">Load a backup file exported in the old Wortschatz Daily app (Settings → Export JSON backup). Known / Weak / Studied marks and notes are copied onto the same words here. Existing progress here is never overwritten.</p>
   <div class="actions" style="margin-top:0"><label class="btn ghost sm" for="bDaily" style="cursor:pointer">Import Daily backup</label><input type="file" id="bDaily" accept="application/json,.json" hidden></div>
+  <h4 style="margin:16px 0 6px">Review Myanmar · မြန်မာဘာသာပြန် စစ်ရန်</h4>
+  <p class="hint" style="margin-top:0">Go through the Myanmar meanings and example translations, most frequent words first. Mark each one OK, Unnatural or Needs context, or type a better version. Export gives a TSV file in the format of data/my-fixes.tsv.</p>
+  <div class="actions" style="margin-top:0"><button class="btn ghost sm" id="bMyReview">Review Myanmar</button></div>
   <p class="hint" id="verStamp"></p>
   <h4 style="margin:16px 0 6px">Reset</h4>
   <div class="actions" style="margin-top:0"><button class="btn ghost sm" id="bReset">Reset progress for this level</button></div>
@@ -318,12 +321,21 @@ input,select,textarea{font-size:16px}</style>
   <div class="field"><label for="imLek">List name</label><input id="imLek" class="answer" style="text-align:left;max-width:none"></div>
   <div class="actions"><button class="btn" id="imGo">Import</button><button class="btn ghost" id="imCancel">Cancel</button></div>
 </div></div>
+<div class="modal" id="myReview" hidden><div class="box" role="dialog" aria-labelledby="mrTitle" style="max-width:720px">
+  <h3 id="mrTitle" style="font-family:var(--f-display);margin:0 0 8px">Review Myanmar</h3>
+  <div class="lst-tools" style="align-items:center">
+    <select id="mrSet" class="answer" style="max-width:100%;text-align:left;width:100%">
+      <option value="todo">Not reviewed yet</option><option value="draft">Not reviewed · draft translations only</option><option value="flag">Flagged (Unnatural / Needs context / Fix)</option><option value="all">All</option></select>
+    <span class="hint" id="mrCount"></span></div>
+  <div id="mrArea"></div>
+  <div class="actions"><button class="btn ghost sm" id="mrExport">Export TSV</button><button class="btn" id="mrClose">Done</button></div>
+</div></div>
 <div class="toast" id="toast" hidden></div>
 
 
 <script>
 /* Boot: load vocabulary data, then the app. APP_V must match sw.js. */
-window.APP_V='7.1.0';
+window.APP_V='7.2.0';
 (async function(){
   const v='?v='+window.APP_V;
   const get=u=>fetch(u+v).then(r=>{ if(!r.ok) throw new Error(u+' '+r.status); return r.json(); });
