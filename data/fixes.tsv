@@ -454,3 +454,44 @@ L1	n	getrennt zahlen = to pay separately (in a restaurant).
 h1783508617481	n	Es tut weh. / Mir tut der Kopf weh.
 h1783508631204	n	Adjective noun: der Tote / ein Toter, die Tote / eine Tote.
 h1783508627863	n	Adjective noun: der Kranke / ein Kranker, die Kranke / eine Kranke.
+# v7.3: semantic pairs Myanmar learners mix up (kennen/wissen, legen/liegen …) and missing senses
+h1783508615790	n	kennen vs. wissen: kennen + a person, place or thing you are familiar with (Ich kenne Berlin.); wissen + a fact or clause (Ich weiß, wo Berlin liegt.).
+h1783508617609	n	wissen vs. kennen: wissen = know a fact, often + clause (Ich weiß, dass … / wo … / ob …); kennen = be familiar with a person, place or thing.
+h1783508615932	n	können vs. dürfen: können = ability or possibility (Ich kann schwimmen.); dürfen = permission (Hier darf man nicht rauchen.).
+h1783508614528	n	dürfen vs. können: dürfen = be allowed (permission), können = be able. nicht dürfen = must not (Sie dürfen hier nicht parken.).
+h1783508616354	n	muss, musste · nicht müssen = don't have to (Du musst nicht kommen.); "must not" = nicht dürfen.
+h1783508616022	n	legen (action, wohin? + Akk.): Ich lege das Buch auf den Tisch. – liegen (state, wo? + Dat.): Das Buch liegt auf dem Tisch. Same pattern: stellen/stehen, setzen/sitzen, hängen/hängen.
+h1783508616109	n	liegt · lag · hat gelegen (südd. ist gelegen) · liegen = state (wo? + Dat.); legen = action (wohin? + Akk.).
+h1783508617082	n	stellen (put upright, wohin? + Akk.) vs. stehen (stand, wo? + Dat.): Ich stelle die Flasche auf den Tisch. – Die Flasche steht auf dem Tisch.
+h1783508617072	n	steht · stand · hat gestanden (südd. ist gestanden) · stehen (wo? + Dat.) vs. stellen (wohin? + Akk.).
+h1783508621509	n	sich setzen (sit down, wohin? + Akk.) vs. sitzen (be sitting, wo? + Dat.): Ich setze mich auf den Stuhl. – Ich sitze auf dem Stuhl.
+h1783508616988	n	sitzt · saß · hat gesessen (südd. ist gesessen) · sitzen (wo? + Dat.) vs. sich setzen (wohin? + Akk.).
+h1783508619542	n	hängen + Akk. (hang sth. up): hängte, hat gehängt · hängen + Dat. (be hanging): hing, hat gehangen.
+h1783508616142	n	machen vs. tun: machen is far more common (Hausaufgaben machen, einen Fehler machen); tun mostly in fixed phrases (weh tun, leid tun, Was kann ich für Sie tun?).
+h1783508617234	n	tut · tat · hat getan · tun vs. machen: tun mostly in fixed phrases: Das tut weh. Es tut mir leid. Was kann ich für Sie tun?
+h1783508614283	n	bringen vs. nehmen vs. holen: bringen = take something to a person or place (Ich bringe dir einen Kaffee.); nehmen = take for yourself (Ich nehme den Bus.); holen = go and fetch.
+h1783508616383	n	nimmt · nahm · hat genommen · nehmen = take (for yourself); mitnehmen = take along; bringen = take something to someone.
+h1783508615524	n	holen = go somewhere and come back with it (Ich hole Brot.); bringen = take it to someone (Ich bringe dir das Brot.).
+h1783508620322	n	leiht · lieh · hat geliehen · jemandem etwas leihen = lend; sich (Dat.) etwas leihen / ausleihen = borrow. Myanmar ငှား / ချေး can mean both directions: watch the dative.
+L238	n	sich (Dat.) etwas ausleihen = borrow (Bücher in der Bibliothek ausleihen); jemandem etwas leihen = lend.
+h1783508616204	n	mieten = rent (as tenant, der Mieter); vermieten = let / rent out (as landlord, der Vermieter).
+h1783508617324	n	vermieten = let, rent out (landlord, der Vermieter); mieten = rent (tenant, der Mieter).
+h1783508613872	n	zieht aus · zog aus · hat ausgezogen (clothes) / ist ausgezogen (from a flat). Opposites: anziehen (clothes), einziehen (flat).
+h1783508613587	n	zieht an · zog an · hat angezogen · opposite: ausziehen. sich anziehen = get dressed; sich umziehen = change clothes.
+h1783508618914	n	sich an + Akk. erinnern = remember (Ich erinnere mich an ihn.); jemanden an etwas erinnern = remind (Erinnere mich bitte an den Termin!).
+h1783508614945	n	fragen vs. bitten: jemanden fragen = ask a question; jemanden um etwas bitten = ask for something (request).
+h1783508614202	n	bittet · bat · hat gebeten · jemanden um etwas bitten = ask for, request; fragen = ask a question.
+h1783508644132	e	contradiction; formal objection (Widerspruch einlegen)
+h1783508621751	e	board (black/white); bar (of chocolate); food bank (die Tafel)
+h1783508614742	e	excuse / apology; (school) absence note
+L444	e	maternity protection (paid leave before and after birth)
+h1783508618097	e	to register / to enroll / to apply; to log in
+b127	e	to deregister, sign off; to log out
+h1783508614398	e	because; (particle in questions) then, so – Was ist denn los?
+h1783508619237	e	exact, accurate; exactly (Genau! = Exactly!)
+h1783508620666	e	cap; woolly hat
+h1783508620802	n	German school grades: 1 = sehr gut … 6 = ungenügend. Also: musical note.
+h1783508631071	x0	Meine Finger sind ganz taub.|My fingers are completely numb.
+h1783508631071	n	taub = numb or deaf; numbness = das Taubheitsgefühl.
+h1783508633502	e	recognition (also of foreign qualifications)
+h1783508644775	n	sich übergeben = to vomit.

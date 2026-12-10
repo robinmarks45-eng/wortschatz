@@ -37,6 +37,7 @@ for L, a in V.items():
         if 'w' not in e: continue
         h = head(e['w'])
         if ' ' not in h.strip() and e.get('kind') != 'p': continue
+        if 'fq' not in e: continue  # no wordfreq value (e.g. abbreviations "EG / OG"): leave unranked
         orig = e.get('fq1', e['fq'])
         toks = [fold(t) for t in re.findall(r"[A-Za-zÄÖÜäöüß]+", h) if fold(t) not in {fold(s) for s in STOP} and len(t) > 1]
         vals = [v for v in (look(t) for t in toks) if v]
