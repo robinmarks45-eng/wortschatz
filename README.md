@@ -1,6 +1,6 @@
 # Wortschatz A1–B2
 
-German vocabulary app (offline PWA): 7,345 words and phrases A1–B2 + clinic/FSP, FSRS spaced repetition,
+German vocabulary app (offline PWA): 7,550 words and phrases A1–B2 + clinic/FSP, FSRS spaced repetition,
 drills, speaking, FSP trainer — and from v7 a Myanmar meaning layer, a Reader, a Listening section and
 frequency bands. Wortschatz is the main daily-life app; Miteinander A1 stays the course app.
 
@@ -8,12 +8,20 @@ frequency bands. Wortschatz is the main daily-life app; Miteinander A1 stays the
 
 | Area | What it does |
 |---|---|
-| **Myanmar meanings** | `data/my.json` gives all 7,345 entries a Myanmar meaning and a Myanmar translation of every example sentence (8,657) (Settings → *Meaning language*: မြန်မာ / English, မြန်မာ only, English only). |
+| **Myanmar meanings** | `data/my.json` gives all 7,550 entries a Myanmar meaning and a Myanmar translation of every example sentence (8,862) (Settings → *Meaning language*: မြန်မာ / English, မြန်မာ only, English only). |
 | **Frequency bands** | Every word gets band 1–5 (top 1,000 / 2,000 / 3,000 / 5,000 / rest) by its wordfreq Zipf value (`fq`), ranked inside this app's word list. Phrases get the Zipf value of their rarest content word (`tools/fix_phrase_fq.py`; the old first-word value is kept as `fq1`). Today → *Next most frequent words* teaches across levels in that order. Progress shows learned words per band. |
 | **Reader** | Paste any German text (letter, work message, news). Words are coloured: learned / learning / in the app but not started / not in the app; coverage %, reading time, sentence audio, reading-speed timer, tap a word for meaning and forms, one tap to learn the new words of the text. Texts are saved on the device only. *Sentences you almost know* picks example sentences with exactly one unlearned word. |
 | **Listening** | Numbers & times (21–99, prices, everyday and official times, dates, phone numbers → type digits) · sentence dictation with word-level diff (ae/oe/ue/ss accepted, capital letters flagged separately) · shadowing with recording (model + own voice back to back, 0.7 → 0.85 → 1.0×) · sound pairs for Myanmar speakers (ü/u/i, ö/o/e, long/short, ch/sch, z/s, r/l, b/p, d/t, g/k). |
 | **Skills** | Progress shows listening, dictation and shadowing results separately. |
 | **Import from Wortschatz Daily** | Settings → *Import Daily backup*: Known/Studied/Weak marks become FSRS states on the same words (never overwrites existing progress), notes are copied. |
+
+## What v7.3 adds
+
+| Area | What it does |
+|---|---|
+| **205 new entries** (ids `v73-*`) | Gaps from a coverage review, checked against the data first (about 260 suggested words were already in the app and were not added again): B2 connectors and verbs, work and nursing, authorities, bank and insurance, idioms, digital life, organs and symptoms, flat, emergency, children/school, traffic, consumer rights, winter, letter phrases, conversation reactions and 20 abbreviations (z. B., bzw., ggf., MwSt., AU, m/w/d, ÖPNV, OP, ZNA, PDL, RR, i. v. …). `fq` from wordfreq 3.1 (rarest word for multi-word terms); none where wordfreq has no value or the abbreviation is ambiguous (AU, m/w/d, EG / OG, RR). Myanmar: from the sibling apps where they have the word, otherwise drafted (`data/my-draft.tsv`). |
+| **Confusing pairs** | Usage notes (`n`) on kennen/wissen, können/dürfen, müssen, legen/liegen, stellen/stehen, sich setzen/sitzen, hängen, machen/tun, bringen/nehmen/holen, leihen/ausleihen, mieten/vermieten, an-/ausziehen, sich erinnern, fragen/bitten (`data/fixes.tsv`). |
+| **Missing senses** | der Widerspruch = formal objection, die Tafel = food bank, die Entschuldigung = school absence note, sich an-/abmelden = log in/out, denn as a particle, Genau!, der Mutterschutz, mieten/vermieten (Myanmar now shows the direction), a clearer example for taub. |
 
 ## What v7.2 adds
 
@@ -77,7 +85,7 @@ Progress is stored under the same `wsAB:*` keys as before, so existing progress 
 
 Matching is by headword; sources with English must share an English word with the entry, and articles must
 match (so *der/die Jugendliche* and *Schicht = shift / layer* are not mixed up). 157 matches were skipped for
-that reason and drafted instead. All 8,657 example sentences (6,663 entries) have a Myanmar translation:
+that reason and drafted instead. All 8,862 example sentences (6,868 entries) have a Myanmar translation:
 example 1 mostly drafted (6,579), the rest from the sources; later examples drafted in v7.2 (1,972).
 
 v7.1 also corrected 430 fields in `data/fixes.tsv`: wrong or misleading English glosses (e.g. *die Bar*),
