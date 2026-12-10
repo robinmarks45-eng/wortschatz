@@ -46,7 +46,7 @@ def main():
     ap.add_argument('--vocab', default='data/vocab.json')
     ap.add_argument('--out', default='data/my.json')
     ap.add_argument('--daily'); ap.add_argument('--mit'); ap.add_argument('--dia'); ap.add_argument('--draft')
-    ap.add_argument('--draftx'); ap.add_argument('--fixes', default='data/my-fixes.tsv')
+    ap.add_argument('--draftx', default='data/my-draft-x.tsv'); ap.add_argument('--fixes', default='data/my-fixes.tsv')
     a = ap.parse_args()
     V = json.load(open(a.vocab, encoding='utf8'))
     entries = [e for lv, arr in V.items() for e in arr if 'w' in e]
